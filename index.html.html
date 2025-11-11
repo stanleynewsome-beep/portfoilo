@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Modules 1–3 Online Portfolio • Learning Artifact</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg-dark:#0a0f1f;--bg-light:#f9fafb;--card-dark:#121c3b;--card-light:#ffffff;--text-dark:#e8edff;--text-light:#111827;--accent:#15e3b8;--accent-2:#66a3ff;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Roboto,sans-serif;background:var(--bg-dark);color:var(--text-dark);transition:background-color .4s ease,color .4s ease}
+body.light{background:var(--bg-light);color:var(--text-light)}
+a{color:var(--accent)}a:hover{color:#9ff7e7}
+header,main,footer{position:relative;z-index:1}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45}
+.bg-grid::before,.bg-grid::after{content:"";position:absolute;inset:0}
+.bg-grid::before{background:repeating-linear-gradient(0deg, rgba(102,163,255,.12) 0 1px, transparent 1px 24px),repeating-linear-gradient(90deg, rgba(21,227,184,.12) 0 1px, transparent 1px 24px);animation: pan 60s linear infinite}
+.bg-grid::after{background:repeating-linear-gradient(0deg, rgba(102,163,255,.08) 0 1px, transparent 1px 8px),repeating-linear-gradient(90deg, rgba(21,227,184,.08) 0 1px, transparent 1px 8px);mix-blend-mode: screen;animation: pan2 90s linear infinite}
+body.light .bg-grid{opacity:.25}
+@keyframes pan{to{transform:translate3d(-120px,-80px,0)}}@keyframes pan2{to{transform:translate3d(160px,120px,0)}}
+.circuit{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18}
+body.light .circuit{opacity:.12}
+.circuit line{stroke:var(--accent-2);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:6 10;animation: dash 18s linear infinite}
+.circuit polyline{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:8 12;animation: dash 24s linear infinite reverse}
+@keyframes dash{to{stroke-dashoffset:-500}}
+@media (prefers-reduced-motion:reduce){.bg-grid::before,.bg-grid::after,.circuit line,.circuit polyline{animation:none}}
+header{background:rgba(10,15,31,.7);backdrop-filter:blur(8px);border-bottom:1px solid rgba(102,163,255,.25)}
+.term{border:1px solid #203064;border-radius:14px;padding:14px;background:linear-gradient(180deg,#0c1430,#0a1328);box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.02)}
+.term-bar{display:flex;gap:8px;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%}.dot.red{background:#ff5f56}.dot.yellow{background:#ffbd2e}.dot.green{background:#27c93f}
+.term .prompt{color:#bed3ff;font-family:ui-monospace,Menlo,monospace}
+.term h1{margin:.2em 0 .1em;font-size:28px}
+.term p{margin:0;color:#cfe0ff}
+.toggle{cursor:pointer;background:none;border:1px solid var(--accent-2);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:14px;float:right}
+h2{display:flex;align-items:center;gap:10px;color:var(--accent-2);border-bottom:1px solid var(--accent);padding-bottom:4px;margin-top:10px}
+.card{background:var(--card-dark);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 0 12px rgba(21,227,184,.12),0 10px 30px rgba(0,0,0,.35)}
+body.light .card{background:var(--card-light);box-shadow:0 0 12px rgba(102,163,255,.08),0 10px 20px rgba(0,0,0,.08)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:8px;margin-top:8px}
+@media (max-width:700px){.kv{grid-template-columns:1fr}}
+.k{color:#9fbbff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.gallery img{width:100%;height:200px;object-fit:cover;border-radius:12px;border:1px solid var(--accent-2);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.gallery figcaption{text-align:center;margin-top:6px;font-size:14px;color:var(--accent-2)}
+footer{border-top:1px solid var(--accent-2);margin-top:30px}
+</style>
+<script>function toggleTheme(){document.body.classList.toggle('light');}</script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<svg class="circuit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <line x1="0" y1="10" x2="100" y2="10" />
+  <line x1="0" y1="30" x2="100" y2="30" />
+  <line x1="0" y1="70" x2="100" y2="70" />
+  <polyline points="0,50 15,50 15,20 40,20 40,80 70,80 70,40 100,40" />
+  <polyline points="0,85 25,85 25,60 55,60 55,15 100,15" />
+</svg>
+<header>
+  <div class="wrap">
+    <button class="toggle" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Mode</button>
+    <div class="term">
+      <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+      <div class="prompt">$ <b>cat</b> modules-1-3-portfolio.md</div>
+      <h1><i class="fa-solid fa-terminal"></i> Modules 1–3 Learning Portfolio</h1>
+      <p>Foundations of Internet • Cloud • Social & Emerging Tech</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <!-- OVERVIEW -->
+  <section class="card" id="overview">
+    <h2><i class="fa-solid fa-circle-info"></i> Overview</h2>
+    <p>This artifact showcases learning from <strong>Modules 1–3</strong>: Internet fundamentals (ARPANET → TCP/IP, DNS, IPv4/IPv6), cloud/email & information transfer (SMTP/IMAP, cloud suites, FTP), and social platforms & the Essential Eight. It’s public-view, accessible, and includes linked evidence, visuals, and applied examples.</p>
+  </section>
+
+  <!-- MODULE 1 -->
+  <section class="card" id="module1">
+    <h2><i class="fa-solid fa-network-wired"></i> Module 1 – Internet Fundamentals</h2>
+    <p>The Internet is a global network of networks built on <strong>packet switching</strong> and the <strong>TCP/IP</strong> suite. Devices use numerical addresses—<strong>IPv4 (32‑bit)</strong> and <strong>IPv6 (128‑bit)</strong>. <strong>DNS</strong> maps human-friendly domains to IPs. The <strong>Web</strong> is the collection of sites hosted on Internet-connected devices—not the Internet itself.</p>
+    <h3>Detailed Concepts</h3>
+    <ul>
+      <li><strong>Origins:</strong> ARPANET (resilient comms, packet switching) → civilian/commercial Internet (public in 1995).</li>
+      <li><strong>How it works:</strong> Device → modem/router → ISP → backbone → server over fiber/cable/DSL/fixed wireless/satellite/cellular.</li>
+      <li><strong>Addressing:</strong> IPv4 (e.g., 93.184.216.34) vs IPv6 (hexadecimal, 128‑bit) to overcome address exhaustion.</li>
+      <li><strong>DNS hierarchy:</strong> Root → TLD (.com/.org/.edu) → authoritative server; caching reduces lookup latency.</li>
+      <li><strong>Browser basics:</strong> URL → request → response → render; tabs, history, extensions.</li>
+      <li><strong>Search engines:</strong> Crawlers pre‑index; ranking algorithms return relevant matches.</li>
+    </ul>
+    <h3>Search Strategy (Practiced)</h3>
+    <ul>
+      <li>Query operators: <code>site:</code>, <code>filetype:</code>, quotes, <code>-exclude</code>, <code>OR</code>.</li>
+      <li>Predictive questions (audience, synonyms, domain authority) to refine queries.</li>
+      <li>Evaluated domains (.gov, .edu, reputable .org/.com) using snippets before opening.</li>
+    </ul>
+    <div class="kv"><div class="k">Skills Gained</div><div>Explained IPv4/IPv6 & DNS; compared access types; performed advanced searches; distinguished Web vs Internet precisely.</div></div>
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200" alt="Network topology visualization"/><figcaption>Global Internet topology</figcaption></figure>
+      <figure aria-label="DNS resolution diagram">
+        <svg viewBox="0 0 800 260" role="img" aria-labelledby="dnsTitle dnsDesc" style="width:100%;height:200px;border-radius:12px;border:1px solid var(--accent-2);background:linear-gradient(180deg,#0e1634,#0b1230)">
+          <title id="dnsTitle">DNS and IP address mapping</title>
+          <desc id="dnsDesc">Browser → Resolver → Root → TLD → Authoritative → Web Server</desc>
+          <defs><style>.box{fill:#101c44;stroke:#66a3ff;stroke-width:2;rx:10;ry:10}.lbl{fill:#e8edff;font:600 12px system-ui}.arrow{stroke:#15e3b8;stroke-width:2}</style></defs>
+          <rect class="box" x="20" y="30" width="150" height="60"/><text class="lbl" x="95" y="65" text-anchor="middle">Browser</text>
+          <rect class="box" x="210" y="30" width="170" height="60"/><text class="lbl" x="295" y="65" text-anchor="middle">DNS Resolver</text>
+          <rect class="box" x="420" y="10" width="160" height="50"/><text class="lbl" x="500" y="40" text-anchor="middle">Root</text>
+          <rect class="box" x="420" y="80" width="160" height="50"/><text class="lbl" x="500" y="110" text-anchor="middle">TLD (.com)</text>
+          <rect class="box" x="420" y="150" width="160" height="50"/><text class="lbl" x="500" y="180" text-anchor="middle">Authoritative</text>
+          <rect class="box" x="620" y="30" width="160" height="60"/><text class="lbl" x="700" y="65" text-anchor="middle">Web Server</text>
+          <line class="arrow" x1="170" y1="60" x2="210" y2="60"/>
+          <line class="arrow" x1="380" y1="35" x2="420" y2="35"/>
+          <line class="arrow" x1="380" y1="60" x2="420" y2="105"/>
+          <line class="arrow" x1="380" y1="85" x2="420" y2="175"/>
+          <line class="arrow" x1="580" y1="60" x2="620" y2="60"/>
+        </svg>
+        <figcaption>DNS resolution path (inline graphic)</figcaption>
+      </figure>
+    </div>
+    <div class="kv" style="margin-top:10px"><div class="k">Artifacts</div><div><a href="https://www.youtube.com/watch?v=Dxcc6ycZ73M" target="_blank" rel="noopener">What is the Internet?</a> • <a href="https://edu.gcfglobal.org/en/internetbasics/" target="_blank" rel="noopener">GCF Internet Basics</a> • <a href="https://www.youtube.com/watch?v=7_LPdttKXPc" target="_blank" rel="noopener">How Search Works</a></div></div>
+    <h3>How I Will Use This</h3>
+    <p>I’ll apply precise queries, evaluate sources, and explain Internet vs. Web and DNS when troubleshooting connectivity or communicating with non‑technical teammates.</p>
+  </section>
+
+  <!-- MODULE 2 -->
+  <section class="card" id="module2">
+    <h2><i class="fa-solid fa-cloud"></i> Module 2 – Email, Cloud, & FTP</h2>
+    <p>Email addresses follow <code>username@domain</code>. Hosted domains often end in <code>.gov</code>, <code>.edu</code>, <code>.org</code>; popular webmail uses <code>.com</code>. Platforms like <strong>Gmail</strong>, <strong>Outlook</strong>, and <strong>Yahoo</strong> integrate calendars and contacts. Cloud storage—<strong>Drive, OneDrive, iCloud, Dropbox</strong>—enables syncing, sharing, and real-time collaboration. <strong>FTP</strong> supports structured file transfer via clients (FileZilla, WinSCP).</p>
+    <h3>Detailed Concepts</h3>
+    <ul>
+      <li><strong>Protocols:</strong> SMTP (send), IMAP/POP (receive). CC/BCC etiquette; attachments & file size limits.</li>
+      <li><strong>Cloud productivity:</strong> Real‑time editing, version history, permissions (viewer/commenter/editor), link sharing vs direct invites.</li>
+      <li><strong>Backups:</strong> Off‑device redundancy; syncing across devices; restoring previous versions.</li>
+      <li><strong>Transfer:</strong> Web transfer (WeTransfer/Send Anywhere) vs <strong>FTP/SFTP</strong> for hosting workflows; navigating directories, queues.</li>
+    </ul>
+    <div class="kv"><div class="k">Skills Gained</div><div>Email etiquette & structure; organized Drive/OneDrive; set granular permissions; executed an FTP upload/download test.</div></div>
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?w=1200" alt="Cloud storage servers and data icons"/><figcaption>Cloud storage & productivity</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200" alt="Laptop showing code and cables symbolizing FTP transfer"/><figcaption>FTP client/server transfer</figcaption></figure>
+    </div>
+    <div class="kv" style="margin-top:10px"><div class="k">Artifacts</div><div><a href="https://www.youtube.com/watch?v=ae_DKNwK_ms" target="_blank" rel="noopener">What is Email?</a> • <a href="https://www.youtube.com/watch?v=2LaAJq1lB1Y" target="_blank" rel="noopener">Cloud Computing in 6 Minutes</a> • <a href="https://www.youtube.com/watch?v=FT8K0bXXZ3M" target="_blank" rel="noopener">What is FTP?</a> • <a href="https://edu.gcfglobal.org/en/thenow/what-is-cloud-storage/1/" target="_blank" rel="noopener">GCF: Cloud Storage</a></div></div>
+    <h3>How I Will Use This</h3>
+    <p>For shared projects, I’ll set least‑privilege permissions, maintain versioned docs, and use secure transfer (SFTP) for assets. I’ll apply email best practices for professional communication and file handoffs.</p>
+  </section>
+
+  <!-- MODULE 3 -->
+  <section class="card" id="module3">
+    <h2><i class="fa-solid fa-robot"></i> Module 3 – Social Media, QR/NFC & Emerging Tech</h2>
+    <p>Social media spans <strong>blogs</strong> (author‑centric), <strong>wikis</strong> (collaborative editing), <strong>forums</strong> (threaded discussion), content communities, and social networks. <strong>QR codes</strong>, <strong>SnapTags</strong>, and <strong>NFC</strong> enable fast interactions (menus, tap‑to‑pay). The <strong>Essential Eight</strong>—IoT, AI, Robotics, AR/VR, Blockchain, 3D Printing, Drones, Quantum—shape digital transformation.</p>
+    <h3>Detailed Concepts</h3>
+    <ul>
+      <li><strong>Platform fit:</strong> Forum = multi‑voice problem solving; Blog = single voice + comments; Wiki = living knowledge base with shared ownership.</li>
+      <li><strong>QR/NFC:</strong> Proximity‑based interactions (NFC ~4 inches). Use cases: payments, quick links, contactless menus, smart posters.</li>
+      <li><strong>Essential Eight snapshot:</strong> IoT (sensors/devices), AI & Robotics (automation), Blockchain (ledgers), AR/VR (immersion), 3D Printing (rapid prototyping), Drones (aerial data), Quantum (next‑gen compute).</li>
+    </ul>
+    <div class="kv"><div class="k">Skills Gained</div><div>Chose platforms by audience & goal; designed scannable interactions; articulated benefits/risks of emerging tech.</div></div>
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200" alt="Social media network nodes connected"/><figcaption>Social network connectivity</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?w=1200" alt="QR code and NFC card on smartphone"/><figcaption>QR/NFC interaction</figcaption></figure>
+      <figure aria-label="AI neural network chip">
+        <svg viewBox="0 0 600 220" role="img" aria-labelledby="aiTitle aiDesc" style="width:100%;height:200px;border-radius:12px;border:1px solid var(--accent-2);background:linear-gradient(180deg,#0e1634,#0b1230)">
+          <title id="aiTitle">AI neural network on a microchip</title>
+          <desc id="aiDesc">Stylized microchip with neural network nodes and connections.</desc>
+          <defs><style>.chip{fill:#101c44;stroke:#66a3ff;stroke-width:3}.pin{stroke:#66a3ff;stroke-width:3}.node{fill:#15e3b8}.edge{stroke:#15e3b8;stroke-width:2}</style></defs>
+          <rect x="120" y="30" width="360" height="160" rx="14" ry="14" class="chip"/>
+          <g class="pin"><line x1="150" y1="25" x2="150" y2="30"/><line x1="200" y1="25" x2="200" y2="30"/><line x1="250" y1="25" x2="250" y2="30"/><line x1="300" y1="25" x2="300" y2="30"/><line x1="350" y1="25" x2="350" y2="30"/><line x1="400" y1="25" x2="400" y2="30"/></g>
+          <g class="pin"><line x1="150" y1="190" x2="150" y2="195"/><line x1="200" y1="190" x2="200" y2="195"/><line x1="250" y1="190" x2="250" y2="195"/><line x1="300" y1="190" x2="300" y2="195"/><line x1="350" y1="190" x2="350" y2="195"/><line x1="400" y1="190" x2="400" y2="195"/></g>
+          <g>
+            <line x1="190" y1="80" x2="260" y2="110" class="edge"/>
+            <line x1="190" y1="140" x2="260" y2="110" class="edge"/>
+            <line x1="260" y1="110" x2="340" y2="80" class="edge"/>
+            <line x1="260" y1="110" x2="340" y2="140" class="edge"/>
+            <line x1="340" y1="80" x2="410" y2="110" class="edge"/>
+            <line x1="340" y1="140" x2="410" y2="110" class="edge"/>
+            <circle cx="190" cy="80" r="8" class="node"/>
+            <circle cx="190" cy="140" r="8" class="node"/>
+            <circle cx="260" cy="110" r="9" class="node"/>
+            <circle cx="340" cy="80" r="8" class="node"/>
+            <circle cx="340" cy="140" r="8" class="node"/>
+            <circle cx="410" cy="110" r="9" class="node"/>
+          </g>
+        </svg>
+        <figcaption>AI neural network on‑chip (inline graphic)</figcaption>
+      </figure>
+    </div>
+    <div class="kv" style="margin-top:10px"><div class="k">Artifacts</div><div><a href="https://www.youtube.com/watch?v=xN8v0fTz3v4" target="_blank" rel="noopener">Social Media Explained</a> • <a href="https://www.youtube.com/watch?v=0UuCHUhUQ1U" target="_blank" rel="noopener">Forums & Wikis</a> • <a href="https://www.youtube.com/watch?v=0u6-1oxC0Yc" target="_blank" rel="noopener">NFC Explained</a> • <a href="https://www.pwc.com/us/en/tech-effect/emerging-tech/essential-eight-technologies.html" target="_blank" rel="noopener">PwC: Essential Eight</a></div></div>
+    <h3>How I Will Use This</h3>
+    <p>I’ll select platforms by goal (wikis for procedures, forums for peer help), design QR/NFC touchpoints for quick access, and communicate the value and limits of AI/IoT/Blockchain in real projects.</p>
+  </section>
+
+  <!-- ARTIFACTS (GLOBAL) -->
+  <section class="card" id="artifacts-evidence">
+    <h2><i class="fa-solid fa-link"></i> Artifacts & Evidence (Public, No Login)</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=Dxcc6ycZ73M" target="_blank" rel="noopener">What is the Internet? (3:44)</a></li>
+      <li><a href="https://edu.gcfglobal.org/en/internetbasics/" target="_blank" rel="noopener">GCF: Internet Basics</a></li>
+      <li><a href="https://www.youtube.com/watch?v=2LaAJq1lB1Y" target="_blank" rel="noopener">Cloud Computing in 6 Minutes</a></li>
+      <li><a href="https://www.youtube.com/watch?v=FT8K0bXXZ3M" target="_blank" rel="noopener">What is FTP? (1:57)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=xN8v0fTz3v4" target="_blank" rel="noopener">Social Media Explained (6:39)</a></li>
+      <li><a href="https://www.pwc.com/us/en/tech-effect/emerging-tech/essential-eight-technologies.html" target="_blank" rel="noopener">PwC: Essential Eight</a></li>
+    </ul>
+  </section>
+
+  <!-- REFERENCES & REFLECTION -->
+  <section class="card" id="references">
+    <h2><i class="fa-solid fa-book-open"></i> References</h2>
+    <ul>
+      <li>GCFGlobal tutorials (Internet Basics, Email, Cloud, Social Media).</li>
+      <li>PwC — Essential Eight Technologies & Convergence Themes.</li>
+      <li>YouTube educational resources: Google, TechQuickie, GCFGlobal.</li>
+    </ul>
+    <p><em>Note:</em> Replace with APA 7 citations if your instructor requires formal formatting.</p>
+  </section>
+
+  <section class="card" id="reflection">
+    <h2><i class="fa-solid fa-lightbulb"></i> Reflection</h2>
+    <p>These modules connect infrastructure knowledge (IP/DNS) with practical tools (email/cloud/FTP) and social systems (blogs, wikis, forums), while building awareness of the technologies changing our world (Essential Eight). I can plan collaboration workflows, pick the right platform, and justify choices with security and ethics in mind.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><i class="fa-solid fa-code"></i> Cyber/IT theme • Animated background • Dark/Light toggle</p>
+  </div>
+</footer>
+</body>
+</html>
